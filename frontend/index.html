@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoiceSehat — Healthcare Voice Agent</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #060d1a;
+      --surface:   #0c1829;
+      --surface2:  #111f35;
+      --border:    rgba(56,189,248,0.12);
+      --teal:      #0ea5e9;
+      --teal-dim:  rgba(14,165,233,0.15);
+      --amber:     #f59e0b;
+      --amber-dim: rgba(245,158,11,0.12);
+      --rose:      #f43f5e;
+      --rose-dim:  rgba(244,63,94,0.12);
+      --green:     #10b981;
+      --green-dim: rgba(16,185,129,0.12);
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --mono:      'DM Mono', monospace;
+      --serif:     'DM Serif Display', serif;
+      --sans:      'Outfit', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.4;
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+    .orb1 { width: 500px; height: 500px; background: rgba(14,165,233,0.07); top: -200px; right: -100px; }
+    .orb2 { width: 400px; height: 400px; background: rgba(245,158,11,0.05); bottom: -100px; left: -100px; }
+    .orb3 { width: 300px; height: 300px; background: rgba(244,63,94,0.04); top: 50%; left: 40%; }
+
+    .shell { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 56px; animation: fadeDown 0.6s ease both; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--teal), #0369a1); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 30px rgba(14,165,233,0.3); }
+    .brand-name { font-family: var(--serif); font-size: 1.75rem; background: linear-gradient(90deg, #e2e8f0, var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
+    .live-badge { display: flex; align-items: center; gap: 8px; background: var(--green-dim); border: 1px solid rgba(16,185,129,0.25); border-radius: 100px; padding: 8px 16px; font-size: 0.8rem; color: var(--green); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+
+    .section-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; font-weight: 600; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px; }
+    @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; animation: fadeUp 0.5s ease both; transition: border-color 0.3s, transform 0.3s; }
+    .stat-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent, var(--teal)); }
+    .stat-card:nth-child(1) { --accent: var(--teal); animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { --accent: var(--green); animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { --accent: var(--amber); animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { --accent: var(--rose); animation-delay: 0.4s; }
+    .stat-icon { font-size: 1.4rem; margin-bottom: 16px; }
+    .stat-value { font-size: 2.4rem; font-weight: 700; letter-spacing: -1px; color: #f1f5f9; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .stat-sub { font-size: 0.7rem; color: var(--teal); margin-top: 8px; }
+
+    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; animation: fadeUp 0.6s ease both; }
+    .panel-title { font-size: 1rem; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .panel-title .icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+
+    .lang-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .lang-tab { padding: 6px 14px; border-radius: 100px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 0.8rem; cursor: pointer; font-family: var(--sans); transition: all 0.2s; }
+    .lang-tab.active { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+
+    .symptom-presets { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: left; cursor: pointer; font-family: var(--sans); color: var(--text); font-size: 0.82rem; transition: all 0.2s; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .preset-btn:hover { border-color: var(--teal); background: var(--teal-dim); }
+    .preset-sev { font-size: 0.7rem; padding: 2px 8px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; }
+    .sev-home { background: var(--green-dim); color: var(--green); }
+    .sev-clinic { background: var(--amber-dim); color: var(--amber); }
+    .sev-emergency { background: var(--rose-dim); color: var(--rose); }
+
+    .custom-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; color: var(--text); font-family: var(--sans); font-size: 0.85rem; resize: none; margin-bottom: 12px; transition: border-color 0.2s; }
+    .custom-input:focus { outline: none; border-color: var(--teal); }
+    .custom-input::placeholder { color: var(--muted); }
+
+    .ask-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--teal), #0369a1); border: none; border-radius: 12px; color: white; font-family: var(--sans); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 20px rgba(14,165,233,0.25); }
+    .ask-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(14,165,233,0.35); }
+    .ask-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .response-box { margin-top: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; font-size: 0.85rem; line-height: 1.7; min-height: 80px; display: none; }
+    .response-box.visible { display: block; animation: fadeUp 0.4s ease; }
+    .response-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.75rem; color: var(--teal); }
+    .sev-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; margin-bottom: 10px; }
+    .typing-dots { display: inline-flex; gap: 4px; align-items: center; }
+    .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: blink 1.2s infinite; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    .arch-flow { display: flex; flex-direction: column; }
+    .arch-step { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); animation: fadeUp 0.5s ease both; }
+    .arch-step:last-child { border-bottom: none; }
+    .arch-step:nth-child(1){animation-delay:0.1s} .arch-step:nth-child(2){animation-delay:0.2s} .arch-step:nth-child(3){animation-delay:0.3s} .arch-step:nth-child(4){animation-delay:0.4s} .arch-step:nth-child(5){animation-delay:0.5s}
+    .arch-num { min-width: 28px; height: 28px; border-radius: 8px; background: var(--teal-dim); border: 1px solid rgba(14,165,233,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--teal); font-family: var(--mono); font-weight: 600; margin-top: 2px; }
+    .arch-content .title { font-size: 0.88rem; font-weight: 600; margin-bottom: 3px; }
+    .arch-content .desc { font-size: 0.78rem; color: var(--muted); }
+    .arch-tag { margin-top: 6px; display: inline-block; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size: 0.7rem; font-family: var(--mono); color: var(--teal); }
+
+    .flow-diagram { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 32px; animation: fadeUp 0.6s ease 0.3s both; }
+    .flow-nodes { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .flow-node { background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; text-align: center; flex: 1; min-width: 100px; transition: all 0.3s; cursor: default; }
+    .flow-node:hover { border-color: var(--teal); transform: scale(1.05); }
+    .flow-node .f-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .flow-node .f-name { font-size: 0.78rem; font-weight: 600; }
+    .flow-node .f-tech { font-size: 0.65rem; color: var(--teal); font-family: var(--mono); margin-top: 2px; }
+    .flow-arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+    @media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; align-items: center; gap: 14px; animation: fadeUp 0.5s ease both; transition: border-color 0.3s; }
+    .service-card:hover { border-color: rgba(14,165,233,0.3); }
+    .service-card:nth-child(1){animation-delay:0.1s} .service-card:nth-child(2){animation-delay:0.15s} .service-card:nth-child(3){animation-delay:0.2s} .service-card:nth-child(4){animation-delay:0.25s}
+    .service-ico { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .service-info .name { font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; }
+    .service-info .role { font-size: 0.75rem; color: var(--muted); }
+    .service-status { margin-left: auto; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 100px; white-space: nowrap; }
+    .ok { background: var(--green-dim); color: var(--green); }
+    .warn { background: var(--amber-dim); color: var(--amber); }
+
+    .lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 40px; }
+    @media (max-width: 600px) { .lang-grid { grid-template-columns: repeat(2, 1fr); } }
+    .lang-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; animation: fadeUp 0.5s ease both; transition: all 0.3s; }
+    .lang-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+    .lang-card:nth-child(1){animation-delay:0.1s} .lang-card:nth-child(2){animation-delay:0.2s} .lang-card:nth-child(3){animation-delay:0.3s} .lang-card:nth-child(4){animation-delay:0.4s}
+    .lang-flag { font-size: 2rem; margin-bottom: 8px; }
+    .lang-name { font-size: 0.88rem; font-weight: 600; }
+    .lang-script { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .lang-sample { font-size: 0.78rem; color: var(--teal); margin-top: 8px; font-style: italic; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.78rem; padding-top: 24px; border-top: 1px solid var(--border); }
+    footer span { color: var(--teal); }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 50% { box-shadow: 0 0 0 5px rgba(16,185,129,0); } }
+    @keyframes blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🏥</div>
+        <div>
+          <div class="brand-name">VoiceSehat</div>
+          <div class="brand-tagline">Multilingual Healthcare Voice Agent · India</div>
+        </div>
+      </div>
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        System Live
+      </div>
+    </header>
+
+    <p class="section-label">Impact Overview</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🗣️</div>
+        <div class="stat-value">4</div>
+        <div class="stat-label">Languages Supported</div>
+        <div class="stat-sub">Hindi · Kannada · Tamil · English</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🧠</div>
+        <div class="stat-value">15</div>
+        <div class="stat-label">Medical Conditions</div>
+        <div class="stat-sub">Indexed in Qdrant vector DB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-value">&lt;2s</div>
+        <div class="stat-label">Response Latency</div>
+        <div class="stat-sub">STT → Qdrant → LLM → TTS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🇮🇳</div>
+        <div class="stat-value">500M+</div>
+        <div class="stat-label">Addressable Users</div>
+        <div class="stat-sub">Low digital literacy Indians</div>
+      </div>
+    </div>
+
+    <p class="section-label">System Architecture</p>
+    <div class="flow-diagram">
+      <div class="panel-title">
+        <div class="icon" style="background:var(--teal-dim);">🔗</div>
+        How a Voice Call Works — End to End
+      </div>
+      <div class="flow-nodes">
+        <div class="flow-node"><div class="f-icon">📞</div><div class="f-name">User Calls</div><div class="f-tech">Phone / 2G</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><div class="f-icon">🎙️</div><div class="f-name">Vapi STT</div><div class="f-tech">Speech → Text</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><div class="f-icon">⚙️</div><div class="f-name">Express Server</div><div class="f-tech">Node.js webhook</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><div class="f-icon">🗄️</div><div class="f-name">Qdrant Search</div><div class="f-tech">Semantic vector</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><div class="f-icon">🧠</div><div class="f-name">Claude Haiku</div><div class="f-tech">Triage + Language</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><div class="f-icon">🔊</div><div class="f-name">Voice Response</div><div class="f-tech">Vapi TTS</div></div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Simulator -->
+      <div class="panel">
+        <div class="panel-title">
+          <div class="icon" style="background:var(--teal-dim);">🎛️</div>
+          Live Agent Simulator
+        </div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:16px;">Simulate a patient call — pick a language and tap a symptom preset to see the agent respond in real time.</p>
+
+        <div class="lang-tabs">
+          <button class="lang-tab active" data-lang="hindi" onclick="setLang(this)">🇮🇳 Hindi</button>
+          <button class="lang-tab" data-lang="kannada" onclick="setLang(this)">🇮🇳 Kannada</button>
+          <button class="lang-tab" data-lang="tamil" onclick="setLang(this)">🇮🇳 Tamil</button>
+          <button class="lang-tab" data-lang="english" onclick="setLang(this)">🌍 English</button>
+        </div>
+
+        <p style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Quick Presets</p>
+        <div class="symptom-presets" id="presets"></div>
+
+        <textarea class="custom-input" id="symptomInput" rows="3" placeholder="Or type custom symptoms here..."></textarea>
+        <div style="display: flex; gap: 10px;">
+          <button class="ask-btn" id="askBtn" onclick="simulate()" style="flex: 1;">🎙️ Text Simulator</button>
+          <button class="ask-btn" id="vapiCallBtn" style="flex: 1; background: linear-gradient(135deg, var(--amber), #b45309);">🎤 Web Voice Call</button>
+        </div>
+
+        <div class="response-box" id="responseBox">
+          <div class="response-header">
+            <span>🤖</span> <strong>VoiceSehat Agent</strong>
+            <span id="langLabel" style="margin-left:auto;font-size:0.7rem;opacity:0.7;"></span>
+          </div>
+          <div id="sevBadge" class="sev-badge"></div>
+          <div id="responseText"></div>
+        </div>
+      </div>
+
+      <!-- Architecture steps -->
+      <div class="panel">
+        <div class="panel-title">
+          <div class="icon" style="background:var(--amber-dim);">⚙️</div>
+          What Happens Behind the Call
+        </div>
+        <div class="arch-flow">
+          <div class="arch-step">
+            <div class="arch-num">01</div>
+            <div class="arch-content">
+              <div class="title">User Dials Phone Number</div>
+              <div class="desc">No app, no internet needed. Works on any 2G feature phone across India.</div>
+              <span class="arch-tag">Vapi Telephony</span>
+            </div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-num">02</div>
+            <div class="arch-content">
+              <div class="title">Speech → Text + Language Detection</div>
+              <div class="desc">Vapi transcribes audio. Server detects Hindi, Kannada, Tamil or English from Unicode patterns.</div>
+              <span class="arch-tag">STT + Unicode Detection</span>
+            </div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-num">03</div>
+            <div class="arch-content">
+              <div class="title">Semantic Symptom Search</div>
+              <div class="desc">Symptoms are embedded and matched against 15 conditions in Qdrant using cosine similarity.</div>
+              <span class="arch-tag">Qdrant Vector DB</span>
+            </div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-num">04</div>
+            <div class="arch-content">
+              <div class="title">Multilingual Triage Generation</div>
+              <div class="desc">Claude Haiku generates a compassionate response in the user's language. Under 100 words for voice clarity.</div>
+              <span class="arch-tag">Claude Haiku (Anthropic)</span>
+            </div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-num">05</div>
+            <div class="arch-content">
+              <div class="title">Session Saved to Memory</div>
+              <div class="desc">After the call, conversation is embedded and stored in Qdrant for future personalization.</div>
+              <span class="arch-tag">Qdrant user_sessions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Connected Services</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-ico" style="background:var(--teal-dim);">🎙️</div>
+        <div class="service-info"><div class="name">Vapi</div><div class="role">Voice interface · STT · TTS · Telephony</div></div>
+        <span class="service-status ok" id="vapi-s">Checking</span>
+      </div>
+      <div class="service-card">
+        <div class="service-ico" style="background:var(--amber-dim);">🗄️</div>
+        <div class="service-info"><div class="name">Qdrant</div><div class="role">Vector DB · Semantic search · User memory</div></div>
+        <span class="service-status ok" id="qdrant-s">Checking</span>
+      </div>
+      <div class="service-card">
+        <div class="service-ico" style="background:var(--green-dim);">🧠</div>
+        <div class="service-info"><div class="name">Claude Haiku</div><div class="role">LLM · Triage · Multilingual reasoning</div></div>
+        <span class="service-status ok" id="claude-s">Checking</span>
+      </div>
+      <div class="service-card">
+        <div class="service-ico" style="background:var(--rose-dim);">🚨</div>
+        <div class="service-info"><div class="name">Emergency Escalation</div><div class="role">Auto-routes to 108 for critical symptoms</div></div>
+        <span class="service-status ok">Always On</span>
+      </div>
+    </div>
+
+    <p class="section-label">Language Support</p>
+    <div class="lang-grid">
+      <div class="lang-card"><div class="lang-flag">🇮🇳</div><div class="lang-name">Hindi</div><div class="lang-script">हिन्दी</div><div class="lang-sample">"Mujhe bukhar hai"</div></div>
+      <div class="lang-card"><div class="lang-flag">🇮🇳</div><div class="lang-name">Kannada</div><div class="lang-script">ಕನ್ನಡ</div><div class="lang-sample">"Nange jvara ide"</div></div>
+      <div class="lang-card"><div class="lang-flag">🇮🇳</div><div class="lang-name">Tamil</div><div class="lang-script">தமிழ்</div><div class="lang-sample">"Enakku kaichal"</div></div>
+      <div class="lang-card"><div class="lang-flag">🌍</div><div class="lang-name">English</div><div class="lang-script">English</div><div class="lang-sample">"I have fever"</div></div>
+    </div>
+
+    <footer>Built for <span>Voice AI Hackathon Bengaluru</span> · Powered by <span>Vapi</span> + <span>Qdrant</span> + <span>Claude</span> · VoiceSehat 2024</footer>
+  </div>
+
+  <script>
+    const presetData = {
+      hindi: [
+        { text: "Mujhe 3 din se tez bukhar hai aur sar mein dard hai", sev: "clinic" },
+        { text: "Pet mein dard hai aur ulti ho rahi hai", sev: "home" },
+        { text: "Seene mein dard hai aur saans lene mein takleef", sev: "emergency" },
+      ],
+      kannada: [
+        { text: "Nange 3 dinagalinda jvara ide, tale novu ide", sev: "clinic" },
+        { text: "Hoti novu ide, vanti agutte", sev: "home" },
+        { text: "Edeyalli novu ide, ushiru tigoLodu kastava agutte", sev: "emergency" },
+      ],
+      tamil: [
+        { text: "Enakku 3 naal kaichal irukku, thalai vali irukku", sev: "clinic" },
+        { text: "Vayiru vali, vanthi vagaigal irukku", sev: "home" },
+        { text: "Nenchil vali, moochu viduvadu kashtama irukku", sev: "emergency" },
+      ],
+      english: [
+        { text: "I have had high fever for 3 days with severe headache and body pain", sev: "clinic" },
+        { text: "Stomach pain and loose motions since morning, feeling weak", sev: "home" },
+        { text: "Chest pain radiating to left arm, difficulty breathing, sweating", sev: "emergency" },
+      ]
+    };
+
+    const mockResponses = {
+      hindi: {
+        clinic: { text: "Aapke symptoms dengue ke ho sakte hain — 3 din ki tez bukhar, sar dard aur body pain. Aspirin ya brufen bilkul mat lijiye. Bahut sara paani aur nimbu paani pijiye. Aaj hi clinic jaayein aur blood test karwaayein. Aapko koi appointment chahiye?", sevLabel: "🏥 Clinic Visit Required", sevClass: "sev-clinic" },
+        home: { text: "Yeh pet ka infection lag raha hai. ORS ghol pijiye — 1 liter paani mein 6 chammach cheeni aur adha chammach namak. Halka khana khaayein jaise khichdi ya daliya. Agar 2 din mein sudhaar na ho, toh doctor ke paas jayein.", sevLabel: "🏠 Home Care Advised", sevClass: "sev-home" },
+        emergency: { text: "⚠️ TURANT 108 PAR CALL KAREIN! Seene mein dard aur saans lene mein takleef dil ka daura ho sakta hai. ABHI 108 CALL KAREIN. Baith jaayein, shaant rahein. Kuch bhi mat pijiye.", sevLabel: "🚨 EMERGENCY — Call 108", sevClass: "sev-emergency" }
+      },
+      kannada: {
+        clinic: { text: "Nimma lakshaNagaLu dengue irabbahudhu — 3 dinagaLa jvara, tale novu, matti novu. Aspirin takkobedi. Nimbu sharbat, coconut water kudiyiri. Eedu dina clinic ge hogi blood test maadi. Appointment beke?", sevLabel: "🏥 Clinic Visit Required", sevClass: "sev-clinic" },
+        home: { text: "Hotti samasye ide. ORS kudiyiri — 1 litre neeru + 6 chammache sakkare + ardha chammache uppu. Jolada rotti, akki ganji tinni. 2 dinagaLalli sudhaaraNe aagade iddare doctor bali hogi.", sevLabel: "🏠 Home Care Advised", sevClass: "sev-home" },
+        emergency: { text: "⚠️ TURANT 108 CALL MADI! Edeyalli novu heartatack aagirabbahudhu. IPPAVE 108 CALL MADI. Kushiyagi kuttiri, neeru kudibedi.", sevLabel: "🚨 EMERGENCY — Call 108", sevClass: "sev-emergency" }
+      },
+      tamil: {
+        clinic: { text: "Ungal symptoms dengue aaga irukkum — 3 naal kaichal, thalai vali, udal vali. Aspirin edukkatheergal. Nimbu saaru, coconut water kudingal. Indrey clinic pongal, blood test pannungal. Appointment veNuma?", sevLabel: "🏥 Clinic Visit Required", sevClass: "sev-clinic" },
+        home: { text: "Vayiru pira thaivu. ORS kudingal — 1 liter thanneer + 6 tharkarai + kaal tharkarai uppu. Kanji, idly tinungal. 2 naatkalil mattam illai yena doctor kitta pogungal.", sevLabel: "🏠 Home Care Advised", sevClass: "sev-home" },
+        emergency: { text: "⚠️ UDAN 108 CALL PANNUNGAL! Nenchil vali heart attack aaga irukkum. IPPAVE 108 CALL PANNUNGAL. Araamaaga ukkarum. Thanneer kudikkatheergal.", sevLabel: "🚨 EMERGENCY — Call 108", sevClass: "sev-emergency" }
+      },
+      english: {
+        clinic: { text: "Your symptoms — 3 days of high fever, headache, and body pain — suggest possible dengue. Please do NOT take aspirin or ibuprofen. Drink ORS and coconut water. Visit a clinic today for a blood test. Would you like me to book an appointment?", sevLabel: "🏥 Clinic Visit Required", sevClass: "sev-clinic" },
+        home: { text: "This appears to be a stomach infection. Prepare ORS: 1 liter water, 6 tsp sugar, half tsp salt. Eat rice or bananas. Avoid spicy food. If symptoms worsen after 2 days or fever develops, please visit a clinic.", sevLabel: "🏠 Home Care Advised", sevClass: "sev-home" },
+        emergency: { text: "⚠️ CALL 108 IMMEDIATELY! Chest pain with left arm pain and difficulty breathing can be a heart attack. DO NOT WAIT — CALL 108 NOW. Sit comfortably. Do not eat or drink anything. Stay calm.", sevLabel: "🚨 EMERGENCY — Call 108", sevClass: "sev-emergency" }
+      }
+    };
+
+    let currentLang = "hindi";
+    let currentPresetSev = null;
+
+    function renderPresets() {
+      const c = document.getElementById("presets");
+      c.innerHTML = "";
+      presetData[currentLang].forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "preset-btn";
+        btn.onclick = () => { document.getElementById("symptomInput").value = p.text; currentPresetSev = p.sev; };
+        btn.innerHTML = `<span>${p.text}</span><span class="preset-sev sev-${p.sev}">${p.sev}</span>`;
+        c.appendChild(btn);
+      });
+    }
+
+    function setLang(el) {
+      document.querySelectorAll(".lang-tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      currentLang = el.dataset.lang;
+      currentPresetSev = null;
+      document.getElementById("symptomInput").value = "";
+      document.getElementById("responseBox").classList.remove("visible");
+      renderPresets();
+    }
+
+    async function simulate() {
+      const input = document.getElementById("symptomInput").value.trim();
+      if (!input) { alert("Please enter symptoms or click a preset."); return; }
+      const btn = document.getElementById("askBtn");
+      const box = document.getElementById("responseBox");
+      const textEl = document.getElementById("responseText");
+      const sevEl = document.getElementById("sevBadge");
+      const langLabel = document.getElementById("langLabel");
+
+      btn.disabled = true; btn.innerHTML = "⏳ Calling agent...";
+      box.classList.add("visible");
+      textEl.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div> Agent is thinking...`;
+      sevEl.innerHTML = ""; langLabel.textContent = currentLang.charAt(0).toUpperCase() + currentLang.slice(1);
+
+      try {
+        const res = await fetch("/vapi/webhook", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                userId: "demo_simulator_user",
+                language: currentLang,
+                text: input
+            })
+        });
+        
+        const data = await res.json();
+        
+        // Determine severity visually
+        let sevClass = "sev-home";
+        let sevLabel = "🏠 Home Care Advised";
+        if (data.triage && data.triage.level === "emergency") { sevClass = "sev-emergency"; sevLabel = "🚨 EMERGENCY"; }
+        else if (data.triage && data.triage.level === "visit_clinic") { sevClass = "sev-clinic"; sevLabel = "🏥 Clinic Visit Required"; }
+
+        sevEl.innerHTML = sevLabel;
+        sevEl.className = "sev-badge " + sevClass;
+        textEl.innerHTML = "";
+        
+        let prefix = "";
+        if (data.pastMemory && data.pastMemory.length > 0) {
+            prefix += `<div style="font-size:0.7rem; color:var(--amber); margin-bottom:8px;">[🧠 Recalled ${data.pastMemory.length} previous interactions from Qdrant Memory]</div>`;
+        }
+        if (data.context && data.context.length > 0) {
+            prefix += `<div style="font-size:0.7rem; color:var(--teal); margin-bottom:12px;">[🗄️ Retrieved ${data.context.length} medical knowledge context from Qdrant KB]</div>`;
+        }
+        
+        textEl.innerHTML = prefix;
+        
+        const replyText = data.reply || "No reply generated.";
+        let i = 0;
+        const chars = replyText.split("");
+        
+        // Ensure we append to a text span instead of the innerHTML which contains the HTML prefix
+        const replySpan = document.createElement("span");
+        textEl.appendChild(replySpan);
+        
+        const iv = setInterval(() => { 
+            replySpan.textContent += chars[i++]; 
+            if (i >= chars.length) clearInterval(iv); 
+        }, 18);
+
+      } catch (err) {
+        textEl.textContent = "Error: " + err.message;
+      }
+
+      btn.disabled = false; btn.innerHTML = "🎙️ Simulate Voice Call"; currentPresetSev = null;
+    }
+
+    function detectSeverity(text) {
+      const lower = text.toLowerCase();
+      if (["chest pain","heart","breathe","saans","unconscious","emergency"].some(k => lower.includes(k))) return "emergency";
+      if (["fever","bukhar","dengue","3 din","3 days","headache","sar dard","jvara","kaichal"].some(k => lower.includes(k))) return "clinic";
+      return "home";
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        const set = (id, ok) => { const el = document.getElementById(id); if(el){ el.textContent = ok ? "Connected" : "Not Set"; el.className = "service-status " + (ok ? "ok" : "warn"); } };
+        set("vapi-s", data.environment?.vapi?.includes("✅"));
+        set("qdrant-s", data.environment?.qdrant?.includes("✅"));
+        set("claude-s", data.environment?.anthropic?.includes("✅"));
+      } catch {
+        ["vapi-s","qdrant-s","claude-s"].forEach(id => { const el = document.getElementById(id); if(el){ el.textContent = "Server Offline"; el.className = "service-status warn"; } });
+      }
+    }
+
+    renderPresets();
+    checkHealth();
+    setInterval(checkHealth, 15000);
+  </script>
+  
+  <!-- Vapi Web Client SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.1.28/dist/vapi.prod.js"></script>
+  <script>
+    // Initialize Vapi with your Public Key (It is typically a UUID found in your Vapi Dashboard -> API Keys)
+    let vapi;
+    let isCalling = false;
+    
+    // Replace this with your actual Public Key from Vapi Dashboard
+    // In many cases, the same UUID works, but it's recommended to use the Public Key for frontend!
+    const VAPI_PUBLIC_KEY = "01237b82-0c95-42c1-b353-e0d4452929f8"; 
+    const VAPI_ASSISTANT_ID = "9e372834-8fbe-4485-b23b-95dd6422e34a"; // Based on your .env
+
+    document.getElementById("vapiCallBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("vapiCallBtn");
+      
+      if (isCalling) {
+        if (vapi) vapi.stop();
+        isCalling = false;
+        btn.innerHTML = "🎤 Web Voice Call";
+        btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
+        return;
+      }
+
+      btn.innerHTML = "⏳ Connecting to microphone...";
+      btn.style.background = "linear-gradient(135deg, var(--rose), #9f1239)";
+
+      try {
+        if (!vapi) {
+          vapi = new window.Vapi(VAPI_PUBLIC_KEY);
+          
+          vapi.on('call-start', () => {
+             isCalling = true;
+             btn.innerHTML = "🔴 End Call (Listening...)";
+          });
+          
+          vapi.on('call-end', () => {
+             isCalling = false;
+             btn.innerHTML = "🎤 Web Voice Call";
+             btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
+          });
+          
+          vapi.on('error', (e) => {
+             console.error("Vapi Error:", e);
+             alert("Error connecting to Vapi: " + e.message);
+             btn.innerHTML = "🎤 Web Voice Call";
+             btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
+             isCalling = false;
+          });
+        }
+        
+        await vapi.start(VAPI_ASSISTANT_ID);
+        
+      } catch (err) {
+        console.error(err);
+        alert("Failed to access microphone or start call.");
+        btn.innerHTML = "🎤 Web Voice Call";
+        btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
+        isCalling = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Dhani sahayavani",
+  "description": "Multilingual healthcare voice agent for symptom triage and PHC appointment support.",
+  "language": "en",
+  "webhookUrl": "${WEBHOOK_URL}/vapi/webhook",
+  "metadata": {
+    "supportedLanguages": ["kn", "hi", "ta", "en"]
+  }
+}
+
