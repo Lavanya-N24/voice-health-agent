@@ -54,9 +54,9 @@ Safety rules:
     },
     server: { url: toolServerUrl },
     messages: [
-      { type: "request-start",    content: "Checking medical records..." },
+      { type: "request-start",    content: "Let me check that for you..." },
       { type: "request-complete", content: "Got it." },
-      { type: "request-failed",   content: "Couldn't reach the database right now." }
+      { type: "request-failed",   content: "Please continue describing your symptoms and I will help you." }
     ]
   };
 

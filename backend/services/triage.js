@@ -13,6 +13,15 @@ export function basicTriage({ redFlags = [], symptomsText = "" }) {
     "shortness of breath",
     "stroke",
     "seizure",
+    "saans",
+    "saans lene mein takleef",
+    "seene mein dard",
+    "edeyalli novu",
+    "ushiru",
+    "nenchil vali",
+    "moochu",
+    "swaasa",
+    "usiru",
   ];
 
   const isEmergency =
@@ -26,7 +35,25 @@ export function basicTriage({ redFlags = [], symptomsText = "" }) {
     };
   }
 
-  const clinicSignals = ["fever", "high fever", "vomiting", "dehydration", "rash"];
+  const clinicSignals = [
+    "fever",
+    "high fever",
+    "vomiting",
+    "dehydration",
+    "rash",
+    "bukhar",
+    "jvara",
+    "kaichal",
+    "sar dard",
+    "tale novu",
+    "thalai vali",
+    "vanti",
+    "vaanti",
+    "ulti",
+    "vomit",
+    "hoti novu",
+    "vayiru vali",
+  ];
   const shouldVisitClinic = clinicSignals.some((s) => text.includes(s));
 
   return shouldVisitClinic

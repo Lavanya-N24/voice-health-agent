@@ -2,11 +2,16 @@ import express from "express";
 import cors from "cors";
 import morgan from "morgan";
 import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { healthRouter } from "./routes/health.js";
 import { vapiRouter } from "./routes/vapi.js";
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+// Always load the repo-root .env, regardless of where node is started from.
+dotenv.config({ path: path.resolve(__dirname, "..", ".env"), override: true });
 
 const app = express();
 
@@ -25,6 +30,10 @@ app.get("/api", (_req, res) => {
     name: "voice-health-agent",
     status: "ok",
     routes: ["/health", "/vapi"],
+    frontendConfig: {
+      vapiPublicKey: process.env.VAPI_PUBLIC_KEY || "",
+      vapiAssistantId: process.env.VAPI_ASSISTANT_ID || "",
+    },
   });
 });
 

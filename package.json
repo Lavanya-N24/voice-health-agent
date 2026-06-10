@@ -5,23 +5,25 @@
   "description": "VoiceSehat — multilingual healthcare voice agent (Vapi + Qdrant + Claude).",
   "type": "module",
   "scripts": {
-    "dev": "nodemon backend/server.js",
-    "start": "node backend/server.js",
+    "build:frontend": "node scripts/build-frontend.js",
+    "dev": "npm run build:frontend && nodemon --ignore frontend/vapi-client.bundle.js --ignore frontend/vapi-client.bundle.js.map backend/server.js",
+    "start": "npm run build:frontend && node backend/server.js",
     "qdrant:setup": "node qdrant/setup.js",
     "qdrant:seed": "node qdrant/seed.js",
     "test:call": "node scripts/test-call.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.40.1",
     "@qdrant/js-client-rest": "^1.15.0",
+    "@vapi-ai/web": "^2.5.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
+    "localtunnel": "^2.0.2",
     "morgan": "^1.10.0",
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "esbuild": "^0.25.4",
     "nodemon": "^3.1.4"
   }
 }
-

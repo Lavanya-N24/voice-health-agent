@@ -7,20 +7,20 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg:        #060d1a;
-      --surface:   #0c1829;
-      --surface2:  #111f35;
-      --border:    rgba(56,189,248,0.12);
-      --teal:      #0ea5e9;
-      --teal-dim:  rgba(14,165,233,0.15);
+      --bg:        #212121;
+      --surface:   #171717;
+      --surface2:  #2f2f2f;
+      --border:    #3c3c3c;
+      --teal:      #10a37f;
+      --teal-dim:  rgba(16,163,127,0.16);
       --amber:     #f59e0b;
-      --amber-dim: rgba(245,158,11,0.12);
+      --amber-dim: rgba(245,158,11,0.15);
       --rose:      #f43f5e;
-      --rose-dim:  rgba(244,63,94,0.12);
-      --green:     #10b981;
-      --green-dim: rgba(16,185,129,0.12);
-      --text:      #e2e8f0;
-      --muted:     #64748b;
+      --rose-dim:  rgba(244,63,94,0.15);
+      --green:     #22c55e;
+      --green-dim: rgba(34,197,94,0.14);
+      --text:      #ececec;
+      --muted:     #a3a3a3;
       --mono:      'DM Mono', monospace;
       --serif:     'DM Serif Display', serif;
       --sans:      'Outfit', sans-serif;
@@ -34,24 +34,60 @@
       overflow-x: hidden;
     }
     body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: 0.4;
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(16,163,127,0.20), transparent 55%),
+        radial-gradient(1000px 700px at 85% 15%, rgba(245,158,11,0.14), transparent 55%),
+        radial-gradient(900px 650px at 60% 90%, rgba(244,63,94,0.12), transparent 55%),
+        linear-gradient(180deg, #161616 0%, #212121 45%, #1a1a1a 100%);
+      opacity: 1;
     }
-    .orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
-    .orb1 { width: 500px; height: 500px; background: rgba(14,165,233,0.07); top: -200px; right: -100px; }
-    .orb2 { width: 400px; height: 400px; background: rgba(245,158,11,0.05); bottom: -100px; left: -100px; }
-    .orb3 { width: 300px; height: 300px; background: rgba(244,63,94,0.04); top: 50%; left: 40%; }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.55), transparent 70%);
+      opacity: 0.35;
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; opacity: 0.55; animation: floaty 12s ease-in-out infinite; }
+    .orb1 { width: 520px; height: 520px; background: rgba(16,163,127,0.18); top: -240px; right: -160px; animation-delay: 0s; }
+    .orb2 { width: 440px; height: 440px; background: rgba(245,158,11,0.14); bottom: -200px; left: -140px; animation-delay: 1.2s; }
+    .orb3 { width: 360px; height: 360px; background: rgba(244,63,94,0.12); top: 52%; left: 55%; animation-delay: 2.2s; }
 
-    .shell { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+    .shell { position: relative; z-index: 1; width: min(960px, calc(100vw - 28px)); margin: 0 auto; padding: 20px 10px 42px; }
 
-    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 56px; animation: fadeDown 0.6s ease both; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; animation: fadeDown 0.4s ease both; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
     .brand { display: flex; align-items: center; gap: 14px; }
-    .brand-icon { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--teal), #0369a1); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 30px rgba(14,165,233,0.3); }
-    .brand-name { font-family: var(--serif); font-size: 1.75rem; background: linear-gradient(90deg, #e2e8f0, var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .brand-tagline { font-size: 0.75rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
-    .live-badge { display: flex; align-items: center; gap: 8px; background: var(--green-dim); border: 1px solid rgba(16,185,129,0.25); border-radius: 100px; padding: 8px 16px; font-size: 0.8rem; color: var(--green); }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--teal), #0f766e); display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: none; }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      line-height: 1;
+      background: linear-gradient(90deg, #ffffff 10%, #9be9d5 55%, #10a37f 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.3px;
+    }
+    .brand-tagline {
+      font-size: 0.68rem;
+      color: #a8b3ad;
+      margin-top: 5px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+    .live-badge { display: flex; align-items: center; gap: 8px; background: #1f332a; border: 1px solid #2e4a3e; border-radius: 100px; padding: 6px 12px; font-size: 0.72rem; color: #8fe1c8; }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
 
     .section-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; font-weight: 600; }
@@ -70,10 +106,10 @@
     .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
     .stat-sub { font-size: 0.7rem; color: var(--teal); margin-top: 8px; }
 
-    .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    .main-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 12px; }
     @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; animation: fadeUp 0.6s ease both; }
+    .panel { background: #2a2a2a; border: 1px solid var(--border); border-radius: 18px; padding: 16px; animation: fadeUp 0.35s ease both; overflow: hidden; }
     .panel-title { font-size: 1rem; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
     .panel-title .icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
 
@@ -81,30 +117,119 @@
     .lang-tab { padding: 6px 14px; border-radius: 100px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 0.8rem; cursor: pointer; font-family: var(--sans); transition: all 0.2s; }
     .lang-tab.active { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
 
-    .symptom-presets { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-    .preset-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; text-align: left; cursor: pointer; font-family: var(--sans); color: var(--text); font-size: 0.82rem; transition: all 0.2s; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .preset-btn:hover { border-color: var(--teal); background: var(--teal-dim); }
+    .symptom-presets { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; }
+    .preset-btn { background: #232323; border: 1px solid var(--border); border-radius: 100px; padding: 8px 12px; text-align: left; cursor: pointer; font-family: var(--sans); color: var(--text); font-size: 0.76rem; transition: all 0.2s; display: inline-flex; justify-content: space-between; align-items: center; gap: 8px; white-space: nowrap; }
+    .preset-btn:hover { border-color: #565656; background: #2a2a2a; }
     .preset-sev { font-size: 0.7rem; padding: 2px 8px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; }
     .sev-home { background: var(--green-dim); color: var(--green); }
     .sev-clinic { background: var(--amber-dim); color: var(--amber); }
     .sev-emergency { background: var(--rose-dim); color: var(--rose); }
 
-    .custom-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; color: var(--text); font-family: var(--sans); font-size: 0.85rem; resize: none; margin-bottom: 12px; transition: border-color 0.2s; }
-    .custom-input:focus { outline: none; border-color: var(--teal); }
+    .custom-input { width: 100%; background: #303030; border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; color: var(--text); font-family: var(--sans); font-size: 0.92rem; resize: none; margin-bottom: 10px; transition: border-color 0.2s; }
+    .custom-input:focus { outline: none; border-color: #5c5c5c; }
     .custom-input::placeholder { color: var(--muted); }
 
-    .ask-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--teal), #0369a1); border: none; border-radius: 12px; color: white; font-family: var(--sans); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 20px rgba(14,165,233,0.25); }
-    .ask-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(14,165,233,0.35); }
+    .ask-btn { width: 100%; padding: 11px; background: #3a3a3a; border: 1px solid var(--border); border-radius: 12px; color: #f5f5f5; font-family: var(--sans); font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: background 0.2s; box-shadow: none; }
+    .ask-btn:hover { background: #454545; transform: none; box-shadow: none; }
     .ask-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-    .response-box { margin-top: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; font-size: 0.85rem; line-height: 1.7; min-height: 80px; display: none; }
-    .response-box.visible { display: block; animation: fadeUp 0.4s ease; }
-    .response-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.75rem; color: var(--teal); }
-    .sev-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; margin-bottom: 10px; }
+    .chat-box { margin-top: 14px; background: transparent; border: 0; border-radius: 14px; min-height: 160px; max-height: 360px; overflow-y: auto; padding: 2px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-empty { color: var(--muted); font-size: 0.8rem; text-align: center; padding: 16px 8px; }
+    .chat-row { display: flex; width: 100%; }
+    .chat-row.user { justify-content: flex-end; }
+    .chat-row.agent { justify-content: flex-start; }
+    .chat-bubble { max-width: 100%; border-radius: 14px; padding: 10px 12px; font-size: 0.84rem; line-height: 1.6; border: 1px solid var(--border); }
+    .chat-row.user .chat-bubble { background: #303030; border-color: #4a4a4a; }
+    .chat-row.agent .chat-bubble { background: #262626; }
+    .chat-role { font-size: 0.72rem; font-weight: 600; color: #c8c8c8; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+    .chat-lang { margin-left: auto; opacity: 0.8; font-size: 0.68rem; }
+    .sev-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 100px; font-size: 0.7rem; font-weight: 600; margin-bottom: 8px; }
+    .chat-meta { font-size: 0.7rem; color: var(--muted); margin-bottom: 8px; }
     .typing-dots { display: inline-flex; gap: 4px; align-items: center; }
     .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: blink 1.2s infinite; }
     .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    .history-wrap { margin-top: 16px; background: #171717; border: 1px solid var(--border); border-radius: 14px; padding: 12px; position: static; width: 100%; max-height: 220px; overflow: hidden; }
+    .history-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .history-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+    .history-clear { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 100px; padding: 4px 10px; cursor: pointer; font-size: 0.72rem; font-family: var(--sans); }
+    .history-clear:hover { color: var(--text); border-color: var(--teal); }
+    .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 150px; overflow-y: auto; }
+    .history-empty { font-size: 0.78rem; color: var(--muted); padding: 6px 2px; }
+    .history-item { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: var(--text); border-radius: 10px; padding: 9px 10px; cursor: pointer; font-family: var(--sans); transition: border-color 0.2s, background 0.2s; }
+    .history-item:hover { border-color: #4f4f4f; background: #252525; }
+    .action-row { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
+    .action-row .ask-btn { min-width: 190px; flex: 1 1 240px; }
+    .agent-speaking {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(16, 163, 127, 0.10);
+      border: 1px solid rgba(16, 163, 127, 0.25);
+      color: #d7fff4;
+      font-size: 0.82rem;
+    }
+    .agent-speaking.on { display: flex; }
+    .agent-speaking .mic {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(16, 163, 127, 0.16);
+      border: 1px solid rgba(16, 163, 127, 0.28);
+      box-shadow: 0 0 0 0 rgba(16, 163, 127, 0.45);
+      animation: speakPulse 1.2s ease-in-out infinite;
+      flex: 0 0 auto;
+    }
+    .agent-speaking .label { opacity: 0.95; }
+    @keyframes speakPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 163, 127, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 163, 127, 0); transform: scale(1.03); }
+    }
+    .mic-meter {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mic-meter.on { display: block; }
+    .mic-meter .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mic-meter .title { font-size: 0.78rem; color: #cfcfcf; }
+    .mic-meter .bar {
+      margin-top: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #1f1f1f;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .mic-meter .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10a37f, #34d399);
+      transition: width 80ms linear;
+    }
+    .mic-meter .hint { margin-top: 8px; font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+    @media (max-width: 680px) {
+      .gpt-hero { margin-top: 10px; margin-bottom: 14px; font-size: 1.5rem; }
+      .panel { padding: 12px; }
+      .action-row { flex-direction: column; }
+      .action-row .ask-btn { width: 100%; min-width: 0; }
+      .custom-input { font-size: 0.88rem; }
+      .chat-box { max-height: 300px; }
+    }
+    .section-label, .stats-grid, .flow-diagram, .main-grid .panel:nth-child(2), .services-grid, .lang-grid, footer { display: none; }
+    .main-grid { margin-top: 18px; }
+    .gpt-hero { text-align: center; font-size: clamp(1.6rem, 3.5vw, 2.25rem); color: #f3f3f3; font-weight: 500; margin: 20px 0 20px; }
+    .history-text { font-size: 0.78rem; line-height: 1.4; margin-bottom: 4px; }
+    .history-time { font-size: 0.68rem; color: var(--muted); }
 
     .arch-flow { display: flex; flex-direction: column; }
     .arch-step { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); animation: fadeUp 0.5s ease both; }
@@ -153,6 +278,7 @@
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 50% { box-shadow: 0 0 0 5px rgba(16,185,129,0); } }
     @keyframes blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+    @keyframes floaty { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-18px,0); } }
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
@@ -168,8 +294,8 @@
       <div class="brand">
         <div class="brand-icon">🏥</div>
         <div>
-          <div class="brand-name">VoiceSehat</div>
-          <div class="brand-tagline">Multilingual Healthcare Voice Agent · India</div>
+          <div class="brand-name">Dhani sahayavani</div>
+          <div class="brand-tagline">AI-Powered Multilingual Health Companion</div>
         </div>
       </div>
       <div class="live-badge">
@@ -232,33 +358,53 @@
       <div class="panel">
         <div class="panel-title">
           <div class="icon" style="background:var(--teal-dim);">🎛️</div>
-          Live Agent Simulator
+          Live Agent Assistant
         </div>
-        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:16px;">Simulate a patient call — pick a language and tap a symptom preset to see the agent respond in real time.</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:16px;">Ask anything about symptoms in your language, just like a normal chat.</p>
 
         <div class="lang-tabs">
-          <button class="lang-tab active" data-lang="hindi" onclick="setLang(this)">🇮🇳 Hindi</button>
-          <button class="lang-tab" data-lang="kannada" onclick="setLang(this)">🇮🇳 Kannada</button>
-          <button class="lang-tab" data-lang="tamil" onclick="setLang(this)">🇮🇳 Tamil</button>
-          <button class="lang-tab" data-lang="english" onclick="setLang(this)">🌍 English</button>
+          <button class="lang-tab active" data-lang="hi" onclick="setLang(this)">🇮🇳 Hindi</button>
+          <button class="lang-tab" data-lang="kn" onclick="setLang(this)">🇮🇳 Kannada</button>
+          <button class="lang-tab" data-lang="ta" onclick="setLang(this)">🇮🇳 Tamil</button>
+          <button class="lang-tab" data-lang="en" onclick="setLang(this)">🌍 English</button>
         </div>
 
         <p style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Quick Presets</p>
         <div class="symptom-presets" id="presets"></div>
 
-        <textarea class="custom-input" id="symptomInput" rows="3" placeholder="Or type custom symptoms here..."></textarea>
-        <div style="display: flex; gap: 10px;">
-          <button class="ask-btn" id="askBtn" onclick="simulate()" style="flex: 1;">🎙️ Text Simulator</button>
+        <textarea class="custom-input" id="symptomInput" rows="3" placeholder="Ask anything about your symptoms..."></textarea>
+        <div id="followUpHint" style="display:none; font-size:0.75rem; color:var(--amber); margin:-4px 0 10px;">
+          Agent asked a follow-up. Type your answer above and click <strong>Send Follow-up</strong>.
+        </div>
+        <div class="action-row">
+          <button class="ask-btn" id="askBtn" onclick="simulate()" style="flex: 1;">💬 Ask Anything</button>
           <button class="ask-btn" id="vapiCallBtn" style="flex: 1; background: linear-gradient(135deg, var(--amber), #b45309);">🎤 Web Voice Call</button>
         </div>
-
-        <div class="response-box" id="responseBox">
-          <div class="response-header">
-            <span>🤖</span> <strong>VoiceSehat Agent</strong>
-            <span id="langLabel" style="margin-left:auto;font-size:0.7rem;opacity:0.7;"></span>
+        <div class="agent-speaking" id="agentSpeaking">
+          <div class="mic">🎙️</div>
+          <div class="label">Agent is speaking…</div>
+        </div>
+        <div class="mic-meter" id="micMeter">
+          <div class="row">
+            <div class="title">Microphone input</div>
+            <div class="title" id="micMeterLabel">—</div>
           </div>
-          <div id="sevBadge" class="sev-badge"></div>
-          <div id="responseText"></div>
+          <div class="bar"><div class="fill" id="micMeterFill"></div></div>
+          <div class="hint" id="micMeterHint">Speak normally. If this bar stays flat, your mic isn’t being captured (check browser permissions / correct input device).</div>
+        </div>
+
+        <div class="chat-box" id="chatThread">
+          <div class="chat-empty" id="chatEmpty">Start typing symptoms to begin a full conversation with VoiceSehat.</div>
+        </div>
+
+        <div class="history-wrap">
+          <div class="history-head">
+            <div class="history-title">History</div>
+            <button class="history-clear" id="historyClearBtn" type="button">Clear</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="history-empty">No conversation history yet.</div>
+          </div>
         </div>
       </div>
 
@@ -350,22 +496,22 @@
 
   <script>
     const presetData = {
-      hindi: [
+      hi: [
         { text: "Mujhe 3 din se tez bukhar hai aur sar mein dard hai", sev: "clinic" },
         { text: "Pet mein dard hai aur ulti ho rahi hai", sev: "home" },
         { text: "Seene mein dard hai aur saans lene mein takleef", sev: "emergency" },
       ],
-      kannada: [
+      kn: [
         { text: "Nange 3 dinagalinda jvara ide, tale novu ide", sev: "clinic" },
         { text: "Hoti novu ide, vanti agutte", sev: "home" },
         { text: "Edeyalli novu ide, ushiru tigoLodu kastava agutte", sev: "emergency" },
       ],
-      tamil: [
+      ta: [
         { text: "Enakku 3 naal kaichal irukku, thalai vali irukku", sev: "clinic" },
         { text: "Vayiru vali, vanthi vagaigal irukku", sev: "home" },
         { text: "Nenchil vali, moochu viduvadu kashtama irukku", sev: "emergency" },
       ],
-      english: [
+      en: [
         { text: "I have had high fever for 3 days with severe headache and body pain", sev: "clinic" },
         { text: "Stomach pain and loose motions since morning, feeling weak", sev: "home" },
         { text: "Chest pain radiating to left arm, difficulty breathing, sweating", sev: "emergency" },
@@ -395,8 +541,155 @@
       }
     };
 
-    let currentLang = "hindi";
+    const langLabels = { hi: "Hindi", kn: "Kannada", ta: "Tamil", en: "English" };
+    let currentLang = "hi";
     let currentPresetSev = null;
+    let waitingForFollowUp = false;
+    let typingRow = null;
+    const historyEntries = [];
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      if (!list) return;
+      list.innerHTML = "";
+
+      if (!historyEntries.length) {
+        const empty = document.createElement("div");
+        empty.className = "history-empty";
+        empty.textContent = "No conversation history yet.";
+        list.appendChild(empty);
+        return;
+      }
+
+      historyEntries.forEach(entry => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "history-item";
+        item.innerHTML = `<div class="history-text">${entry.text}</div><div class="history-time">${langLabels[entry.language] || entry.language} · ${formatTime(entry.timestamp)}</div>`;
+        item.onclick = () => {
+          const inputEl = document.getElementById("symptomInput");
+          if (inputEl) {
+            inputEl.value = entry.text;
+            inputEl.focus();
+          }
+        };
+        list.appendChild(item);
+      });
+    }
+
+    function addToHistory(text, language) {
+      historyEntries.unshift({
+        text: text.length > 120 ? `${text.slice(0, 117)}...` : text,
+        language,
+        timestamp: Date.now()
+      });
+      if (historyEntries.length > 12) historyEntries.length = 12;
+      renderHistory();
+    }
+
+    function setFollowUpMode(enabled) {
+      waitingForFollowUp = enabled;
+      const hint = document.getElementById("followUpHint");
+      const askBtn = document.getElementById("askBtn");
+      const input = document.getElementById("symptomInput");
+
+      if (hint) hint.style.display = enabled ? "block" : "none";
+      if (askBtn) askBtn.innerHTML = enabled ? "🔁 Send Follow-up" : "💬 Ask Anything";
+      if (input && enabled) input.placeholder = "Type answer to agent's follow-up question...";
+      if (input && !enabled) input.placeholder = "Ask anything about your symptoms...";
+    }
+
+    function appendChatRow({ role, text, language, triageLevel, contextCount = 0, memoryCount = 0, isError = false }) {
+      const thread = document.getElementById("chatThread");
+      const empty = document.getElementById("chatEmpty");
+      if (!thread) return;
+      if (empty) empty.style.display = "none";
+
+      const row = document.createElement("div");
+      row.className = `chat-row ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      if (isError) bubble.style.borderColor = "rgba(244,63,94,0.45)";
+
+      if (role === "agent") {
+        const roleRow = document.createElement("div");
+        roleRow.className = "chat-role";
+        roleRow.innerHTML = `<span>🤖 VoiceSehat Agent</span><span class="chat-lang">${langLabels[language] || language || ""}</span>`;
+        bubble.appendChild(roleRow);
+
+        if (triageLevel) {
+          const sev = document.createElement("div");
+          let sevClass = "sev-home";
+          let sevLabel = "🏠 Home Care";
+          if (triageLevel === "emergency") { sevClass = "sev-emergency"; sevLabel = "🚨 Emergency"; }
+          else if (triageLevel === "visit_clinic") { sevClass = "sev-clinic"; sevLabel = "🏥 Clinic Visit"; }
+          sev.className = `sev-badge ${sevClass}`;
+          sev.textContent = sevLabel;
+          bubble.appendChild(sev);
+        }
+
+        if (memoryCount > 0 || contextCount > 0) {
+          const meta = document.createElement("div");
+          meta.className = "chat-meta";
+          const tags = [];
+          if (memoryCount > 0) tags.push(`🧠 Memory ${memoryCount}`);
+          if (contextCount > 0) tags.push(`🗄️ Context ${contextCount}`);
+          meta.textContent = `[ ${tags.join(" · ")} ]`;
+          bubble.appendChild(meta);
+        }
+      } else {
+        const roleRow = document.createElement("div");
+        roleRow.className = "chat-role";
+        roleRow.innerHTML = "<span>🧑 You</span>";
+        bubble.appendChild(roleRow);
+      }
+
+      const msg = document.createElement("div");
+      msg.style.whiteSpace = "pre-wrap";
+      msg.textContent = text;
+      bubble.appendChild(msg);
+
+      row.appendChild(bubble);
+      thread.appendChild(row);
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const thread = document.getElementById("chatThread");
+      const empty = document.getElementById("chatEmpty");
+      if (!thread) return;
+      if (empty) empty.style.display = "none";
+
+      typingRow = document.createElement("div");
+      typingRow.className = "chat-row agent";
+      typingRow.innerHTML = `
+        <div class="chat-bubble">
+          <div class="chat-role"><span>🤖 VoiceSehat Agent</span><span class="chat-lang">${langLabels[currentLang]}</span></div>
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+      `;
+      thread.appendChild(typingRow);
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+      if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+      typingRow = null;
+    }
+
+    function resetChatThread() {
+      const thread = document.getElementById("chatThread");
+      const empty = document.getElementById("chatEmpty");
+      if (thread) thread.innerHTML = "";
+      if (thread && empty) thread.appendChild(empty);
+      if (empty) empty.style.display = "block";
+    }
 
     function renderPresets() {
       const c = document.getElementById("presets");
@@ -416,7 +709,9 @@
       currentLang = el.dataset.lang;
       currentPresetSev = null;
       document.getElementById("symptomInput").value = "";
-      document.getElementById("responseBox").classList.remove("visible");
+      setFollowUpMode(false);
+      hideTypingIndicator();
+      resetChatThread();
       renderPresets();
     }
 
@@ -424,15 +719,14 @@
       const input = document.getElementById("symptomInput").value.trim();
       if (!input) { alert("Please enter symptoms or click a preset."); return; }
       const btn = document.getElementById("askBtn");
-      const box = document.getElementById("responseBox");
-      const textEl = document.getElementById("responseText");
-      const sevEl = document.getElementById("sevBadge");
-      const langLabel = document.getElementById("langLabel");
+      const inputEl = document.getElementById("symptomInput");
 
       btn.disabled = true; btn.innerHTML = "⏳ Calling agent...";
-      box.classList.add("visible");
-      textEl.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div> Agent is thinking...`;
-      sevEl.innerHTML = ""; langLabel.textContent = currentLang.charAt(0).toUpperCase() + currentLang.slice(1);
+      appendChatRow({ role: "user", text: input, language: currentLang });
+      addToHistory(input, currentLang);
+      inputEl.value = "";
+      setFollowUpMode(false);
+      showTypingIndicator();
 
       try {
         const res = await fetch("/vapi/webhook", {
@@ -446,90 +740,279 @@
         });
         
         const data = await res.json();
-        
-        // Determine severity visually
-        let sevClass = "sev-home";
-        let sevLabel = "🏠 Home Care Advised";
-        if (data.triage && data.triage.level === "emergency") { sevClass = "sev-emergency"; sevLabel = "🚨 EMERGENCY"; }
-        else if (data.triage && data.triage.level === "visit_clinic") { sevClass = "sev-clinic"; sevLabel = "🏥 Clinic Visit Required"; }
+        if (!res.ok || data?.ok === false) {
+          throw new Error(data?.error || "Agent request failed");
+        }
 
-        sevEl.innerHTML = sevLabel;
-        sevEl.className = "sev-badge " + sevClass;
-        textEl.innerHTML = "";
-        
-        let prefix = "";
-        if (data.pastMemory && data.pastMemory.length > 0) {
-            prefix += `<div style="font-size:0.7rem; color:var(--amber); margin-bottom:8px;">[🧠 Recalled ${data.pastMemory.length} previous interactions from Qdrant Memory]</div>`;
-        }
-        if (data.context && data.context.length > 0) {
-            prefix += `<div style="font-size:0.7rem; color:var(--teal); margin-bottom:12px;">[🗄️ Retrieved ${data.context.length} medical knowledge context from Qdrant KB]</div>`;
-        }
-        
-        textEl.innerHTML = prefix;
-        
         const replyText = data.reply || "No reply generated.";
-        let i = 0;
-        const chars = replyText.split("");
-        
-        // Ensure we append to a text span instead of the innerHTML which contains the HTML prefix
-        const replySpan = document.createElement("span");
-        textEl.appendChild(replySpan);
-        
-        const iv = setInterval(() => { 
-            replySpan.textContent += chars[i++]; 
-            if (i >= chars.length) clearInterval(iv); 
-        }, 18);
+        const askedQuestion = /[?？]\s*$/.test(replyText.trim()) || /\?/.test(replyText);
+        hideTypingIndicator();
+        appendChatRow({
+          role: "agent",
+          text: replyText,
+          language: data.language || currentLang,
+          triageLevel: data?.triage?.level,
+          memoryCount: Array.isArray(data?.pastMemory) ? data.pastMemory.length : 0,
+          contextCount: Array.isArray(data?.context) ? data.context.length : 0,
+        });
+
+        setFollowUpMode(askedQuestion);
 
       } catch (err) {
-        textEl.textContent = "Error: " + err.message;
+        hideTypingIndicator();
+        appendChatRow({
+          role: "agent",
+          text: "Error: " + err.message,
+          language: currentLang,
+          isError: true,
+        });
+        setFollowUpMode(false);
       }
 
-      btn.disabled = false; btn.innerHTML = "🎙️ Simulate Voice Call"; currentPresetSev = null;
-    }
-
-    function detectSeverity(text) {
-      const lower = text.toLowerCase();
-      if (["chest pain","heart","breathe","saans","unconscious","emergency"].some(k => lower.includes(k))) return "emergency";
-      if (["fever","bukhar","dengue","3 din","3 days","headache","sar dard","jvara","kaichal"].some(k => lower.includes(k))) return "clinic";
-      return "home";
+      btn.disabled = false;
+      if (!waitingForFollowUp) btn.innerHTML = "💬 Ask Anything";
+      currentPresetSev = null;
     }
 
     async function checkHealth() {
       try {
         const res = await fetch("/health");
         const data = await res.json();
-        const set = (id, ok) => { const el = document.getElementById(id); if(el){ el.textContent = ok ? "Connected" : "Not Set"; el.className = "service-status " + (ok ? "ok" : "warn"); } };
-        set("vapi-s", data.environment?.vapi?.includes("✅"));
-        set("qdrant-s", data.environment?.qdrant?.includes("✅"));
-        set("claude-s", data.environment?.anthropic?.includes("✅"));
+        const set = (id, ok) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = ok ? "Connected" : "Not Set";
+            el.className = "service-status " + (ok ? "ok" : "warn");
+          }
+        };
+        const has = (v) => typeof v === "string" && v.includes("✅");
+        set("vapi-s", has(data?.environment?.vapi));
+        set("qdrant-s", has(data?.environment?.qdrant));
+        set("claude-s", has(data?.environment?.groq));
       } catch {
         ["vapi-s","qdrant-s","claude-s"].forEach(id => { const el = document.getElementById(id); if(el){ el.textContent = "Server Offline"; el.className = "service-status warn"; } });
       }
     }
 
     renderPresets();
+    renderHistory();
+    resetChatThread();
+    document.getElementById("historyClearBtn").addEventListener("click", () => {
+      historyEntries.length = 0;
+      renderHistory();
+    });
+    document.getElementById("symptomInput").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        if (!document.getElementById("askBtn").disabled) simulate();
+      }
+    });
     checkHealth();
     setInterval(checkHealth, 15000);
   </script>
   
-  <!-- Vapi Web Client SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.1.28/dist/vapi.prod.js"></script>
+  <!-- Local Vapi Web Client bundle -->
+  <script src="/vapi-client.bundle.js"></script>
   <script>
-    // Initialize Vapi with your Public Key (It is typically a UUID found in your Vapi Dashboard -> API Keys)
     let vapi;
     let isCalling = false;
+    let vapiConfig = {
+      publicKey: "",
+      assistantId: ""
+    };
+
+    let micMonitor = {
+      stream: null,
+      ctx: null,
+      analyser: null,
+      raf: null,
+    };
     
-    // Replace this with your actual Public Key from Vapi Dashboard
-    // In many cases, the same UUID works, but it's recommended to use the Public Key for frontend!
-    const VAPI_PUBLIC_KEY = "01237b82-0c95-42c1-b353-e0d4452929f8"; 
-    const VAPI_ASSISTANT_ID = "9e372834-8fbe-4485-b23b-95dd6422e34a"; // Based on your .env
+    function formatVapiError(err) {
+      if (!err) return "Unknown error";
+      if (typeof err === "string") return err;
+      const msg = err?.message || err?.errorMsg || err?.error?.message;
+      if (typeof msg === "string" && msg.trim()) return msg;
+      try {
+        return JSON.stringify(err);
+      } catch {
+        return String(err);
+      }
+    }
+
+    function setMicMeter(on) {
+      const el = document.getElementById("micMeter");
+      if (!el) return;
+      el.classList.toggle("on", Boolean(on));
+    }
+
+    function setMicLabel(text) {
+      const el = document.getElementById("micMeterLabel");
+      if (el) el.textContent = text;
+    }
+
+    function setMicHint(text) {
+      const el = document.getElementById("micMeterHint");
+      if (el) el.textContent = text;
+    }
+
+    function setMicLevel(pct) {
+      const fill = document.getElementById("micMeterFill");
+      if (!fill) return;
+      const v = Math.max(0, Math.min(100, Number(pct) || 0));
+      fill.style.width = `${v}%`;
+    }
+
+    function stopMicMonitor() {
+      if (micMonitor.raf) cancelAnimationFrame(micMonitor.raf);
+      micMonitor.raf = null;
+
+      try { micMonitor.analyser?.disconnect?.(); } catch {}
+      try { micMonitor.ctx?.close?.(); } catch {}
+      micMonitor.analyser = null;
+      micMonitor.ctx = null;
+      try { micMonitor.stream?.getTracks?.().forEach((t) => t.stop()); } catch {}
+      micMonitor.stream = null;
+      setMicLevel(0);
+    }
+
+    async function startMicMonitor() {
+      stopMicMonitor();
+
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setMicMeter(true);
+        setMicLabel("Unavailable");
+        setMicHint("This browser doesn't expose microphone APIs (try Chrome/Edge, or use HTTPS).");
+        return;
+      }
+
+      setMicMeter(true);
+      setMicLabel("Requesting…");
+      setMicHint("Allow microphone access when prompted. Then speak — the bar should move.");
+
+      // Timeout wrapper — getUserMedia can hang silently if permission was previously denied
+      let stream;
+      try {
+        const micTimeout = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("Microphone access timed out after 10 seconds.")), 10000)
+        );
+        stream = await Promise.race([
+          navigator.mediaDevices.getUserMedia({ audio: true, video: false }),
+          micTimeout
+        ]);
+      } catch (err) {
+        const msg = err?.message || String(err);
+        setMicLabel("Failed");
+        if (msg.includes("denied") || msg.includes("Permission") || msg.includes("NotAllowed")) {
+          setMicHint("Microphone access was denied. Click the 🔒 icon in the browser address bar and allow Microphone, then refresh.");
+        } else if (msg.includes("timed out")) {
+          setMicHint("Microphone permission request timed out. Check browser site settings and allow Microphone for localhost.");
+        } else {
+          setMicHint("Mic error: " + msg);
+        }
+        throw err; // re-throw so the caller knows it failed
+      }
+
+      micMonitor.stream = stream;
+
+      const track = stream.getAudioTracks?.()[0];
+      const label = track?.label ? track.label : "Microphone";
+      setMicLabel(label);
+
+      if (track?.muted) {
+        setMicHint("Your mic track is muted at the OS/browser level. Unmute or pick a different input device.");
+      }
+
+      const ctx = new AudioContext();
+      micMonitor.ctx = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      source.connect(analyser);
+      micMonitor.analyser = analyser;
+
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      const tick = () => {
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = (data[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / data.length);
+        const pct = Math.min(100, Math.round(rms * 420));
+        setMicLevel(pct);
+        micMonitor.raf = requestAnimationFrame(tick);
+      };
+      micMonitor.raf = requestAnimationFrame(tick);
+    }
+
+    async function quickMicCheckThenRelease() {
+      // Brief mic check to confirm permission, then release before Vapi captures audio.
+      // If mic check fails, throw so the caller can show an error and abort.
+      await startMicMonitor();
+      await new Promise((r) => setTimeout(r, 400));
+      stopMicMonitor();
+      setMicLevel(0);
+      setMicLabel("Mic OK ✓");
+      setMicHint("Microphone permission confirmed. Connecting to Vapi now…");
+    }
+
+    function summarizeVapiMessage(msg) {
+      try {
+        if (!msg || typeof msg !== "object") return "";
+        const t = msg.type || msg.event || msg.name || "";
+        const status = msg.status || msg.state || "";
+        const transcript =
+          msg.transcript ||
+          msg.text ||
+          msg.message ||
+          msg?.payload?.transcript ||
+          msg?.payload?.text ||
+          "";
+        const role = msg.role || msg.speaker || msg?.payload?.role || "";
+        const bits = [t, status, role].filter(Boolean).join(" · ");
+        const shortText = typeof transcript === "string" ? transcript.trim().slice(0, 120) : "";
+        return [bits, shortText].filter(Boolean).join(" — ");
+      } catch {
+        return "";
+      }
+    }
+
+    async function loadFrontendConfig() {
+      const btn = document.getElementById("vapiCallBtn");
+      try {
+        const res = await fetch("/api");
+        const data = await res.json();
+        vapiConfig.publicKey = data?.frontendConfig?.vapiPublicKey || "";
+        vapiConfig.assistantId = data?.frontendConfig?.vapiAssistantId || "";
+
+        if (!vapiConfig.publicKey || !vapiConfig.assistantId) {
+          btn.disabled = true;
+          btn.innerHTML = "⚠️ Set VAPI_PUBLIC_KEY + VAPI_ASSISTANT_ID in .env";
+          btn.title = "Missing Vapi web config";
+        }
+      } catch (_err) {
+        btn.disabled = true;
+        btn.innerHTML = "⚠️ Backend config unavailable";
+      }
+    }
 
     document.getElementById("vapiCallBtn").addEventListener("click", async () => {
       const btn = document.getElementById("vapiCallBtn");
+      const speakingEl = document.getElementById("agentSpeaking");
+
+      const setSpeaking = (on) => {
+        if (!speakingEl) return;
+        speakingEl.classList.toggle("on", Boolean(on));
+      };
       
       if (isCalling) {
         if (vapi) vapi.stop();
         isCalling = false;
+        setSpeaking(false);
+        stopMicMonitor();
+        setMicMeter(false);
         btn.innerHTML = "🎤 Web Voice Call";
         btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
         return;
@@ -537,41 +1020,87 @@
 
       btn.innerHTML = "⏳ Connecting to microphone...";
       btn.style.background = "linear-gradient(135deg, var(--rose), #9f1239)";
+      setSpeaking(false);
+      setMicMeter(false);
+      setMicLevel(0);
 
       try {
+        if (!vapiConfig.publicKey || !vapiConfig.assistantId) {
+          throw new Error("Vapi config missing. Set VAPI_PUBLIC_KEY and VAPI_ASSISTANT_ID in backend .env.");
+        }
+
+        // Prove mic permission works, then release the test stream before Vapi captures audio.
+        await quickMicCheckThenRelease();
+
         if (!vapi) {
-          vapi = new window.Vapi(VAPI_PUBLIC_KEY);
+          vapi = new window.Vapi(vapiConfig.publicKey);
           
           vapi.on('call-start', () => {
              isCalling = true;
              btn.innerHTML = "🔴 End Call (Listening...)";
+             setSpeaking(false);
+             setMicMeter(true);
+             setMicLabel("In call");
+             setMicHint("Speak now. If nothing happens, open Chrome site settings and confirm Microphone is Allowed for this localhost port.");
+             startMicMonitor();
           });
           
           vapi.on('call-end', () => {
              isCalling = false;
+             setSpeaking(false);
+             stopMicMonitor();
+             setMicMeter(false);
              btn.innerHTML = "🎤 Web Voice Call";
              btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
           });
+
+          // Remote audio level (assistant speaking) + generic messages for debugging.
+          vapi.on("volume-level", (lvl) => {
+            const n = typeof lvl === "number" ? lvl : Number(lvl);
+            if (!Number.isFinite(n)) return;
+            if (n > 0.02) setSpeaking(true);
+          });
+
+          vapi.on("message", (msg) => {
+            const s = summarizeVapiMessage(msg);
+            if (s) setMicHint(`Vapi: ${s}`);
+          });
+
+          // speech-start/end in this SDK is driven by remote participant audio levels.
+          vapi.on("speech-start", () => setSpeaking(true));
+          vapi.on("speech-end", () => setSpeaking(false));
           
           vapi.on('error', (e) => {
              console.error("Vapi Error:", e);
-             alert("Error connecting to Vapi: " + e.message);
+             setSpeaking(false);
+             stopMicMonitor();
+             setMicMeter(false);
+             alert("Error connecting to Vapi: " + formatVapiError(e));
              btn.innerHTML = "🎤 Web Voice Call";
              btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
              isCalling = false;
           });
         }
         
-        await vapi.start(VAPI_ASSISTANT_ID);
+        await vapi.start(vapiConfig.assistantId);
         
       } catch (err) {
-        console.error(err);
-        alert("Failed to access microphone or start call.");
+        console.error("Voice call error:", err);
+        setSpeaking(false);
+        stopMicMonitor();
+        setMicMeter(false);
+        const msg = formatVapiError(err);
+        // Show a helpful error in the mic hint instead of a blocking alert
+        setMicMeter(true);
+        setMicLabel("Error");
+        setMicHint("⚠️ " + msg + " — Try refreshing the page, checking mic permissions (🔒 icon), or use a different browser.");
         btn.innerHTML = "🎤 Web Voice Call";
         btn.style.background = "linear-gradient(135deg, var(--amber), #b45309)";
         isCalling = false;
       }
     });
+
+    loadFrontendConfig();
   </script>
 </body>
 </html>
